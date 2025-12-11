@@ -1,0 +1,705 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(20, 30, 48, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    border-bottom-color: rgba(102, 126, 234, 0.6);
+}
+
+.tab-btn.active {
+    color: #fff;
+    border-bottom-color: #667eea;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Clock Section */
+.clock-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.analog-section {
+    display: flex;
+    justify-content: center;
+}
+
+.clock-container {
+    display: flex;
+    justify-content: center;
+}
+
+#analogClock {
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.3));
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5);
+    border: 4px solid rgba(102, 126, 234, 0.5);
+}
+
+.digital-section {
+    text-align: center;
+}
+
+.digital-time {
+    font-size: 56px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    letter-spacing: 2px;
+}
+
+.date-display {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+}
+
+.time-period {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Timer Section */
+.timer-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.timer-display {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.timer-time {
+    font-size: 72px;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    letter-spacing: 3px;
+}
+
+.timer-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input,
+.task-input {
+    padding: 12px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.task-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+}
+
+.filter-input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    width: 100%;
+    max-width: 300px;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 12px rgba(102,126,234,0.15);
+}
+
+.timer-btns,
+.stopwatch-btns,
+.tracker-btns {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-warning,
+.btn-danger,
+.btn-secondary,
+.btn-info {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: #fff;
+}
+
+.btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #fa709a, #fee140);
+    color: #000;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(250, 112, 154, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: #000;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: #000;
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(67, 233, 123, 0.4);
+}
+
+/* Stopwatch Section */
+.stopwatch-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.stopwatch-display {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.stopwatch-time {
+    font-size: 64px;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.laps-list {
+    margin-top: 20px;
+}
+
+.laps-list h4,
+.tracker-history h4 {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.laps-list {
+    margin-top: 30px;
+}
+
+.laps-list h4,
+.timer-history h4,
+.stopwatch-history h4,
+.tracker-history h4 {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.history-header h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.lap-counter {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(102, 126, 234, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.btn-clear {
+    padding: 6px 12px;
+    background: rgba(250, 112, 154, 0.7);
+    border: 1px solid rgba(250, 112, 154, 0.5);
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-clear:hover {
+    background: rgba(250, 112, 154, 1);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+    transform: translateY(-2px);
+}
+
+#lapsContainer,
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.lap-item,
+.record,
+.timer-record,
+.stopwatch-record {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.lap-item:hover,
+.record:hover,
+.timer-record:hover,
+.stopwatch-record:hover {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: rgba(102, 126, 234, 0.5);
+    transform: translateX(5px);
+}
+
+.lap-number,
+.task-name {
+    font-weight: 600;
+    color: #667eea;
+    min-width: 80px;
+}
+
+.timer-record,
+.stopwatch-record {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.timer-record-info,
+.stopwatch-record-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 13px;
+}
+
+.timer-record-time,
+.stopwatch-record-time {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.timer-record-date,
+.stopwatch-record-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 11px;
+}
+
+.record {
+    padding: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.record strong {
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.record small {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+.record button,
+.timer-record button,
+.stopwatch-record button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #fa709a, #fee140);
+    border: none;
+    color: #000;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.record button:hover,
+.timer-record button:hover,
+.stopwatch-record button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+}
+
+.timer-history,
+.stopwatch-history {
+    margin-top: 30px;
+}
+
+/* Tracker Section */
+.tracker-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tracker-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tracker-header h3 {
+    font-size: 28px;
+    color: #667eea;
+    text-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+}
+
+.task-input {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tracker-display {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.tracker-time {
+    font-size: 56px;
+    font-weight: bold;
+    color: #667eea;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tracker-history {
+    margin-top: 30px;
+}
+
+.record {
+    padding: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.record strong {
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.record small {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+.record button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #fa709a, #fee140);
+    border: none;
+    color: #000;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.record button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+}
+
+/* Scrollbar Styling */
+#lapsContainer::-webkit-scrollbar,
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#lapsContainer::-webkit-scrollbar-track,
+.history-list::-webkit-scrollbar-track {
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 10px;
+}
+
+#lapsContainer::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.4);
+    border-radius: 10px;
+}
+
+#lapsContainer::-webkit-scrollbar-thumb:hover,
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 20px;
+    }
+
+    .clock-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #analogClock {
+        width: 250px;
+        height: 250px;
+    }
+
+    .digital-time {
+        font-size: 42px;
+    }
+
+    .timer-time,
+    .stopwatch-time {
+        font-size: 48px;
+    }
+
+    .nav-tabs {
+        gap: 5px;
+    }
+
+    .tab-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .timer-btns,
+    .stopwatch-btns,
+    .tracker-btns {
+        gap: 8px;
+    }
+
+    .btn-primary,
+    .btn-warning,
+    .btn-danger,
+    .btn-secondary,
+    .btn-info {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .main-container {
+        padding: 15px;
+    }
+
+    .digital-time {
+        font-size: 32px;
+    }
+
+    .timer-time,
+    .stopwatch-time {
+        font-size: 36px;
+    }
+
+    #analogClock {
+        width: 200px;
+        height: 200px;
+    }
+
+    .timer-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        width: 100%;
+    }
+}
+
+    .clock{
+      background: #161b22;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .time{
+      font-size: 50px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .date{
+      margin-top: 10px;
+      font-size: 18px;
+      opacity: 0.8;
+    }
+
+    
